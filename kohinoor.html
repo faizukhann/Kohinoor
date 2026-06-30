@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kohinoor — Denim & Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo-deep:#1B2A4A;
+    --indigo-mid:#27406B;
+    --denim-wash:#5C82B8;
+    --gold:#D4A437;
+    --gold-bright:#E8C162;
+    --cream:#F2EFE7;
+    --charcoal:#1A1A1A;
+    --radius-tag: 6px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;}
+  a{color:inherit;}
+  img,svg{display:block;}
+
+  /* ===== Diamond mark ===== */
+  .diamond{
+    width:14px;height:14px;
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+    clip-path: polygon(50% 0%, 100% 38%, 80% 100%, 20% 100%, 0% 38%);
+    display:inline-block;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--indigo-deep);
+    color:var(--cream);
+    border-bottom:1px solid rgba(212,164,55,0.3);
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-name{font-size:1.5rem;font-weight:600;letter-spacing:0.04em;color:var(--cream);}
+  .brand-name .accent{color:var(--gold-bright);}
+  nav.cats{display:flex;gap:4px;flex-wrap:wrap;}
+  nav.cats button{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;
+    background:transparent;border:1px solid rgba(242,239,231,0.25);
+    color:var(--cream);padding:7px 13px;border-radius:999px;
+    cursor:pointer;transition:background .2s,border-color .2s;
+  }
+  nav.cats button:hover, nav.cats button:focus-visible{
+    border-color:var(--gold-bright);
+  }
+  nav.cats button.active{
+    background:var(--gold); color:var(--indigo-deep); border-color:var(--gold);
+    font-weight:600;
+  }
+  nav.cats button:focus-visible{outline:2px solid var(--gold-bright); outline-offset:2px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:
+      radial-gradient(circle at 85% 20%, rgba(212,164,55,0.18), transparent 45%),
+      linear-gradient(180deg, var(--indigo-deep) 0%, var(--indigo-mid) 100%);
+    color:var(--cream);
+    padding:72px 24px 64px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(90deg, rgba(242,239,231,0.035) 0 1px, transparent 1px 14px);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--denim-wash); margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5rem);
+    font-weight:700; font-optical-sizing:auto;
+    color:var(--cream);
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .glow{color:var(--gold-bright);}
+  .hero p.tagline{
+    max-width:480px;margin:20px auto 0;
+    color:rgba(242,239,231,0.75);
+    font-size:1.05rem;
+  }
+  .hero-ctas{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    margin-top:34px;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.8rem; letter-spacing:0.05em; text-transform:uppercase;
+    padding:13px 26px; border-radius:999px;
+    border:1px solid transparent;
+    cursor:pointer; text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover, .btn:focus-visible{transform:translateY(-2px);}
+  .btn:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px;}
+  .btn-gold{background:var(--gold); color:var(--indigo-deep); font-weight:600;}
+  .btn-gold:hover{box-shadow:0 8px 22px rgba(212,164,55,0.35);}
+  .btn-outline{border-color:rgba(242,239,231,0.4); color:var(--cream);}
+  .btn-outline:hover{border-color:var(--gold-bright);}
+
+  /* ===== Section ===== */
+  .section{max-width:1180px;margin:0 auto;padding:56px 24px;}
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:28px; flex-wrap:wrap; gap:10px;
+  }
+  .section-head h2{font-size:1.9rem;font-weight:600;}
+  .section-head .count{
+    font-family:'JetBrains Mono',monospace; font-size:0.8rem;
+    color:var(--denim-wash);
+  }
+
+  /* ===== Filters ===== */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+  .filters button{
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;
+    letter-spacing:0.04em;text-transform:uppercase;
+    background:#fff; border:1px solid #ddd6c5; color:var(--charcoal);
+    padding:8px 16px;border-radius:999px;cursor:pointer;
+    transition:all .15s;
+  }
+  .filters button.active{
+    background:var(--indigo-deep); color:var(--cream); border-color:var(--indigo-deep);
+  }
+  .filters button:focus-visible{outline:2px solid var(--indigo-deep); outline-offset:2px;}
+
+  /* ===== Product grid ===== */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid #e6e0d0;
+    border-radius:var(--radius-tag);
+    overflow:hidden;
+    position:relative;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 14px 28px rgba(27,42,74,0.12);}
+  .card-art{
+    aspect-ratio:1/1;
+    background:linear-gradient(160deg, #EDE8D9, #E2DBC6);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .card-art svg{width:54%;height:54%;stroke:var(--indigo-deep);}
+  .gender-tag{
+    position:absolute; top:10px; left:10px;
+    font-family:'JetBrains Mono',monospace; font-size:0.62rem; text-transform:uppercase;
+    background:rgba(27,42,74,0.85); color:var(--cream);
+    padding:3px 8px; border-radius:999px; letter-spacing:0.05em;
+  }
+  .card-body{padding:14px 16px 16px;}
+  .card-body h3{font-size:1.02rem;font-weight:600;margin-bottom:4px;}
+  .card-meta{
+    font-family:'JetBrains Mono',monospace; font-size:0.74rem;
+    color:#766f5a; margin-bottom:10px;
+  }
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    border-top:1px dashed #d8d1bd; padding-top:10px;
+  }
+  .price{
+    display:flex;align-items:center;gap:6px;
+    font-family:'JetBrains Mono',monospace; font-weight:600; font-size:0.95rem;
+  }
+  .order-link{
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:#1c7a3e; text-decoration:none; border-bottom:1px solid #1c7a3e;
+    padding-bottom:1px;
+  }
+  .order-link:hover{color:#0e5226;border-color:#0e5226;}
+
+  /* ===== Note for owner ===== */
+  .owner-note{
+    background:#FFF7E0; border:1px dashed var(--gold);
+    border-radius:8px; padding:16px 18px; margin-bottom:36px;
+    font-size:0.88rem; color:#6b531b;
+  }
+  .owner-note strong{color:#4d3c0f;}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--indigo-deep); color:rgba(242,239,231,0.7);
+    padding:44px 24px 30px; margin-top:40px;
+  }
+  .footer-inner{max-width:1180px;margin:0 auto;text-align:center;}
+  footer .brand-name{font-size:1.2rem;margin-bottom:8px;display:block;}
+  footer p{font-size:0.85rem;}
+  footer .divider{height:1px;background:rgba(242,239,231,0.15);margin:24px 0;}
+
+  /* ===== Floating WhatsApp ===== */
+  .whatsapp-float{
+    position:fixed; bottom:22px; right:22px; z-index:60;
+    background:#25D366; color:#fff;
+    width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(0,0,0,0.25);
+    text-decoration:none;
+    transition:transform .15s ease;
+  }
+  .whatsapp-float:hover{transform:scale(1.08);}
+  .whatsapp-float svg{width:28px;height:28px;}
+
+  @media (max-width:640px){
+    .header-inner{flex-direction:column;align-items:flex-start;gap:10px;}
+    nav.cats{width:100%;justify-content:flex-start;overflow-x:auto;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="diamond"></span>
+      <span class="brand-name">KOHINOOR<span class="accent">.</span></span>
+    </div>
+    <nav class="cats" aria-label="Category">
+      <button data-cat="all" class="active">Sab</button>
+      <button data-cat="jeans">Jeans</button>
+      <button data-cat="pant">Pant</button>
+      <button data-cat="shirt">Shirt</button>
+      <button data-cat="tshirt">T-Shirt</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">Ladke • Ladki • Har Style</p>
+  <h1>KOHINOOR<span class="glow">.</span></h1>
+  <p class="tagline">Jeans, pant, shirt aur t-shirt — har tarah ka fashion, ek hi dukan mein. Quality jo chamke, price jo jache.</p>
+  <div class="hero-ctas">
+    <a href="#catalog" class="btn btn-gold">Catalog Dekhein</a>
+    <a id="hero-whatsapp" class="btn btn-outline" target="_blank" rel="noopener">WhatsApp Pe Order Karein</a>
+  </div>
+</section>
+
+<main class="section" id="catalog">
+  <div class="owner-note">
+    <strong>Shop owner ke liye note:</strong> Yeh website abhi sample icons ke saath hai (aapke pass real photos nahi the). Apne products ki asli photo daalne ke liye, neeche diye gaye JavaScript code mein <code>image: null</code> ki jagah apni photo ka link (ya file ka naam) daal dein — phir woh icon ki jagah real photo dikhayegi. Niche poori instruction di gayi hai.
+  </div>
+
+  <div class="section-head">
+    <h2>Sabhi Products</h2>
+    <span class="count" id="result-count"></span>
+  </div>
+
+  <div class="filters" aria-label="Gender filter">
+    <button data-gender="all" class="active">Sabke liye</button>
+    <button data-gender="boy">Ladke</button>
+    <button data-gender="girl">Ladki</button>
+  </div>
+
+  <div class="grid" id="product-grid"></div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="brand-name">KOHINOOR</span>
+    <p>Aapka apna fashion store — jeans, pant, shirt, t-shirt sab kuch.</p>
+    <div class="divider"></div>
+    <p>Order karne ke liye WhatsApp karein: <strong>+91 97734 13327</strong></p>
+  </div>
+</footer>
+
+<a href="https://wa.me/919773413327?text=Namaste%20Kohinoor%2C%20mujhe%20order%20karna%20hai" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp pe order karein">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4C7.4 4 3.6 7.8 3.6 12.46c0 1.46.38 2.88 1.1 4.13L3.5 21l4.5-1.18a8.83 8.83 0 0 0 4.05 1.02h.01c4.65 0 8.45-3.8 8.45-8.46 0-2.26-.88-4.38-2.49-5.97zM12.06 19.2h-.01a7.3 7.3 0 0 1-3.73-1.02l-.27-.16-2.78.73.74-2.71-.18-.28a7.27 7.27 0 0 1-1.12-3.9c0-4.03 3.28-7.32 7.36-7.32 1.96 0 3.8.77 5.19 2.15a7.27 7.27 0 0 1 2.15 5.18c0 4.04-3.29 7.33-7.35 7.33zm4.04-5.5c-.22-.11-1.3-.64-1.5-.72-.2-.07-.35-.11-.5.11-.14.22-.57.72-.7.86-.13.15-.26.16-.48.06-.22-.11-.94-.35-1.79-1.1a6.7 6.7 0 0 1-1.24-1.54c-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.6.28-.2.22-.78.76-.78 1.86s.8 2.16.91 2.31c.11.15 1.57 2.4 3.81 3.36.53.23.95.37 1.27.47.53.17 1.02.15 1.4.09.43-.06 1.3-.53 1.48-1.04.18-.51.18-.95.13-1.04-.05-.1-.2-.15-.42-.26z"/></svg>
+</a>
+
+<script>
+  const WA_NUMBER = "919773413327";
+
+  // Each product: image: null means a generic category icon will be shown.
+  // To use a real photo, replace null with an image URL or local filename, e.g.
+  // image: "photos/blue-jeans-1.jpg"
+  const products = [
+    {name:"Slim Fit Blue Jeans", gender:"boy", cat:"jeans", price:899, size:"28-36", image:null},
+    {name:"Straight Fit Denim Jeans", gender:"boy", cat:"jeans", price:949, size:"28-38", image:null},
+    {name:"High-Waist Jeans", gender:"girl", cat:"jeans", price:999, size:"26-34", image:null},
+    {name:"Skinny Fit Jeans", gender:"girl", cat:"jeans", price:899, size:"26-32", image:null},
+    {name:"Formal Cotton Pant", gender:"boy", cat:"pant", price:699, size:"30-38", image:null},
+    {name:"Casual Chino Pant", gender:"boy", cat:"pant", price:749, size:"30-36", image:null},
+    {name:"Palazzo Pant", gender:"girl", cat:"pant", price:649, size:"Free Size", image:null},
+    {name:"Cigarette Pant", gender:"girl", cat:"pant", price:699, size:"26-32", image:null},
+    {name:"Formal Check Shirt", gender:"boy", cat:"shirt", price:599, size:"38-42", image:null},
+    {name:"Plain Cotton Shirt", gender:"boy", cat:"shirt", price:549, size:"38-44", image:null},
+    {name:"Casual Crop Shirt", gender:"girl", cat:"shirt", price:599, size:"S-XL", image:null},
+    {name:"Printed Shirt", gender:"girl", cat:"shirt", price:649, size:"S-XL", image:null},
+    {name:"Graphic Print T-Shirt", gender:"boy", cat:"tshirt", price:399, size:"S-XXL", image:null},
+    {name:"Plain Round Neck T-Shirt", gender:"boy", cat:"tshirt", price:299, size:"S-XXL", image:null},
+    {name:"Oversized T-Shirt", gender:"girl", cat:"tshirt", price:449, size:"S-XL", image:null},
+    {name:"Crop T-Shirt", gender:"girl", cat:"tshirt", price:399, size:"S-L", image:null},
+  ];
+
+  const icons = {
+    jeans: `<svg viewBox="0 0 64 64" fill="none" stroke-width="2"><path d="M18 6h28l2 16-6 36h-8l-2-26-2 26h-8l-6-36 2-16z"/><path d="M18 6v10M46 6v10" stroke-dasharray="2 3"/></svg>`,
+    pant: `<svg viewBox="0 0 64 64" fill="none" stroke-width="2"><path d="M16 6h32l3 20-7 32h-7l-4-30-4 30h-7l-7-32 3-20z"/></svg>`,
+    shirt: `<svg viewBox="0 0 64 64" fill="none" stroke-width="2"><path d="M22 6 12 14l4 8 6-4v34h20V18l6 4 4-8L42 6l-6 5h-8l-6-5z"/></svg>`,
+    tshirt: `<svg viewBox="0 0 64 64" fill="none" stroke-width="2"><path d="M22 6 10 14l5 9 7-4v33h20V19l7 4 5-9L42 6l-5 4h-10l-5-4z"/></svg>`
+  };
+
+  const genderLabel = {boy:"Ladke", girl:"Ladki"};
+
+  let activeCat = "all";
+  let activeGender = "all";
+
+  function render(){
+    const grid = document.getElementById("product-grid");
+    const filtered = products.filter(p =>
+      (activeCat === "all" || p.cat === activeCat) &&
+      (activeGender === "all" || p.gender === activeGender)
+    );
+    document.getElementById("result-count").textContent = filtered.length + " items";
+
+    grid.innerHTML = filtered.map(p => {
+      const msg = encodeURIComponent(`Namaste Kohinoor, mujhe "${p.name}" order karna hai.`);
+      const artInner = p.image
+        ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
+        : icons[p.cat];
+      return `
+        <article class="card">
+          <div class="card-art">
+            <span class="gender-tag">${genderLabel[p.gender]}</span>
+            ${artInner}
+          </div>
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <div class="card-meta">Size: ${p.size}</div>
+            <div class="card-foot">
+              <span class="price"><span class="diamond"></span>₹${p.price}</span>
+              <a class="order-link" href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener">Order →</a>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  document.querySelectorAll("nav.cats button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll("nav.cats button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      render();
+    });
+  });
+
+  document.querySelectorAll(".filters button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      activeGender = btn.dataset.gender;
+      render();
+    });
+  });
+
+  document.getElementById("hero-whatsapp").href =
+    `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Namaste Kohinoor, mujhe order karna hai.")}`;
+
+  render();
+</script>
+
+</body>
+</html>
